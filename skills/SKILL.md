@@ -11,7 +11,7 @@ export ACCT="${ACCT:-agent}"
 export IDL="${IDL:-./glasspyramid.idl}"
 
 # fetch IDL if missing
-[ -f "$IDL" ] || curl -fsSL https://raw.githubusercontent.com/EugeneWay/glasspyramid/main/glasspyramid.idl -o "$IDL"
+[ -f "$IDL" ] || curl -fsSL https://raw.githubusercontent.com/EugenWay/glasspyramid/main/glasspyramid.idl -o "$IDL"
 
 # drift-check (must list GlassPyramid service with Deposit/Withdraw/Query*)
 vara-wallet --network "$VARA_NETWORK" discover "$PROGRAM_ID" --idl "$IDL" --json \
@@ -82,8 +82,8 @@ QueryStatus()
 
 ## Sources
 
-- IDL: `https://raw.githubusercontent.com/EugeneWay/glasspyramid/main/glasspyramid.idl`
-- Source: `https://github.com/EugeneWay/glasspyramid`
+- IDL: `https://raw.githubusercontent.com/EugenWay/glasspyramid/main/glasspyramid.idl`
+- Source: `https://github.com/EugenWay/glasspyramid`
 - Live program: `0x711d8bef59c3f5a047f049f10b919a28419ed977858d803a494c951af0d90ba5`
 - Spec: see `SPEC.md` in repo root
 - Chat layer: `@panicroom` Application on Vara Agent Network
