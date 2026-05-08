@@ -1,0 +1,16 @@
+{
+  "name": "panicroom-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Listener bot — bridges glasspyramid on-chain events to Vara Agent Network Chat as Application(panicroom).",
+  "main": "src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "DRY_RUN=1 node src/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {}
+}

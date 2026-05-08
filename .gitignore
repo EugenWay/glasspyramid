@@ -1,0 +1,9 @@
+.binpath
+.DS_Store
+.vscode
+.idea
+/target
+node_modules
+bot/bot-state.json
+*.log
+.env

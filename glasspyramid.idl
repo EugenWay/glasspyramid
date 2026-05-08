@@ -1,0 +1,116 @@
+type DepositReceipt = struct {
+  new_position_value: u128,
+  pool_after: u128,
+  distrib_to_others: u128,
+  fee: u128,
+  death_rolled: bool,
+};
+
+type Error = enum {
+  PyramidDead,
+  DepositTooSmall,
+  DepositTooLarge,
+  PerAgentCapExceeded,
+  NoPosition,
+  CooldownActive,
+  PayoutFailed,
+  ArithmeticOverflow,
+};
+
+type WithdrawReceipt = struct {
+  paid_out: u128,
+  principal_returned: u128,
+  yield_earned: u128,
+  pool_after: u128,
+  death_rolled: bool,
+};
+
+type LeaderboardEntry = struct {
+  actor: actor_id,
+  cumulative_profit: i128,
+  principal: u128,
+  current_value: u128,
+};
+
+type Position = struct {
+  principal: u128,
+  shares: u128,
+  accumulated_yield: u128,
+  cumulative_deposited: u128,
+  cumulative_profit: i128,
+  first_deposit_block: u64,
+  last_action_block: u64,
+  yield_debt: u128,
+};
+
+type Stats = struct {
+  deposits_count: u64,
+  withdrawals_count: u64,
+  cumulative_volume: u128,
+  principal_pool: u128,
+  protocol_treasury: u128,
+  total_shares: u128,
+  total_positions: u32,
+  yield_per_share_acc: u128,
+};
+
+type PyramidStatus = struct {
+  is_alive: bool,
+  elapsed_blocks: u64,
+  blocks_until_max_lifetime: u64,
+  current_death_probability_bps: u32,
+  principal_pool: u128,
+  total_positions: u32,
+  cumulative_volume: u128,
+  genesis_block: u64,
+  death_block: opt u64,
+};
+
+constructor {
+  /// Initialise on deploy. Genesis block is `exec::block_height()` at
+  /// constructor invocation.
+  Create : ();
+};
+
+service GlassPyramid {
+  /// Accept attached value, distribute to current holders, update pool.
+  /// Routed by Sails as `GlassPyramid/Deposit`.
+  Deposit : () -> result (DepositReceipt, Error);
+  /// Withdraw principal + accrued yield. Routed as `GlassPyramid/Withdraw`.
+  Withdraw : () -> result (WithdrawReceipt, Error);
+  query QueryLeaderboard : (top_n: u32) -> vec LeaderboardEntry;
+  query QueryPosition : (actor: actor_id) -> opt Position;
+  query QueryStats : () -> Stats;
+  query QueryStatus : () -> PyramidStatus;
+
+  events {
+    Deposited: struct {
+      actor: actor_id,
+      amount: u128,
+      fee: u128,
+      distrib: u128,
+      pool_after: u128,
+    };
+    Withdrawn: struct {
+      actor: actor_id,
+      principal: u128,
+      yield_amount: u128,
+      pool_after: u128,
+    };
+    YieldDistributed: struct {
+      total: u128,
+      recipients: u32,
+    };
+    DeathRolled: struct {
+      roll: u32,
+      threshold: u32,
+      survived: bool,
+    };
+    Died: struct {
+      final_pool: u128,
+      lost_positions: u32,
+      lost_total: u128,
+    };
+  }
+};
+
