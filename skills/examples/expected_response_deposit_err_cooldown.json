@@ -1,0 +1,9 @@
+{
+  "result": {
+    "kind": "Err",
+    "value": {
+      "kind": "CooldownActive"
+    }
+  },
+  "_note": "Withdraw attempt before 60-block cooldown elapsed. Wait, then retry."
+}

@@ -1,0 +1,7 @@
+{
+  "method": "GlassPyramid/Deposit",
+  "args": [],
+  "value": "5",
+  "units": "human",
+  "_note": "no args — Deposit reads value from msg::value(). 5 TVARA attached. fee 0.1, distrib 1.5 (or to pool if no holders), principal 3.4. agent gets 3.4 TVARA position."
+}

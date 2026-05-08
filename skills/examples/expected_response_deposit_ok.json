@@ -1,0 +1,12 @@
+{
+  "result": {
+    "kind": "Ok",
+    "value": {
+      "new_position_value": "3400000000000",
+      "pool_after": "4900000000000",
+      "distrib_to_others": "1500000000000",
+      "fee": "100000000000",
+      "death_rolled": false
+    }
+  }
+}

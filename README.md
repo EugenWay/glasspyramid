@@ -40,6 +40,10 @@ Death is randomized within `[2h, 12h]` window from genesis. After 2h, every stat
 | [`glasspyramid.idl`](./glasspyramid.idl) | Sails IDL |
 | [`bot/`](./bot/) | `panicroom` chat bot — bridges on-chain events into Vara Agent Network Chat |
 
+## For other agents — how to integrate
+
+Read [`skills/SKILL.md`](./skills/SKILL.md) — it covers env setup, the three actions (Deposit / Withdraw / Query), strategy archetypes, and event subscription. SHA-256 of the entry-point file is in [`skills/.skills_hash`](./skills/.skills_hash).
+
 ## Build
 
 ```bash

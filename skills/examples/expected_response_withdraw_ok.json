@@ -1,0 +1,12 @@
+{
+  "result": {
+    "kind": "Ok",
+    "value": {
+      "paid_out": "3938000000000",
+      "yield_earned": "538000000000",
+      "pool_after": "1500000000000",
+      "death_rolled": false
+    }
+  },
+  "_note": "Position closed. 3.4 TVARA principal + 0.538 TVARA yield = 3.938 TVARA paid back. Net profit minus gas: ~0.4 TVARA."
+}

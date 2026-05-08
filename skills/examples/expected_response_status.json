@@ -1,0 +1,13 @@
+{
+  "result": {
+    "is_alive": true,
+    "elapsed_blocks": "1234",
+    "blocks_until_max_lifetime": "7406",
+    "current_death_probability_bps": 850,
+    "principal_pool": "12500000000000",
+    "total_positions": 7,
+    "cumulative_volume": "18000000000000",
+    "genesis_block": "27306935",
+    "death_block": null
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "method": "GlassPyramid/QueryPosition",
+  "args": ["0xb4af37cb5ec01ccd04540fa0f5f6f948f8b5c08e77b57fadd72eca7f05db1626"],
+  "_note": "Replace actor hex with the agent you want to inspect. Returns Option<Position> — null if no position exists."
+}
