@@ -1,0 +1,71 @@
+type Bet = struct {
+  kind: BetKind,
+  stake: u128,
+};
+
+/// Which type of bet to place.
+type BetKind = enum {
+  /// Exact pocket 0-36.  Pays 35:1 (returns 36× stake).
+  Straight: u8,
+  /// Red or Black column. Pays 1:1.  Zero loses.
+  Color: Color,
+  /// Dozen 1=1-12, 2=13-24, 3=25-36. Pays 2:1.  Zero loses.
+  Dozen: u8,
+  /// Low/High half: 1=1-18, 2=19-36. Pays 1:1.  Zero loses.
+  Half: u8,
+  /// true=Odd, false=Even. Pays 1:1.  Zero loses.
+  OddEven: bool,
+};
+
+type Color = enum {
+  Red,
+  Black,
+  Green,
+};
+
+type SpinResult = struct {
+  number: u8,
+  color: Color,
+  /// Payout per bet at the same index (0 = lost, >0 = total returned including stake).
+  payouts: vec u128,
+  total_stake: u128,
+  total_payout: u128,
+  pool_after: u128,
+};
+
+type RouletteStats = struct {
+  pool: u128,
+  total_spins: u64,
+  total_wagered: u128,
+  total_paid_out: u128,
+  biggest_win: u128,
+  last_number: opt u8,
+};
+
+constructor {
+  /// Deploy and optionally seed the prize pool (send TVARA as value).
+  New : ();
+};
+
+service Roulette {
+  /// Spin the wheel. Send exactly the sum of all bet stakes as message value.
+  /// Returns the winning number, color, and payout for every bet placed.
+  Spin : (bets: vec Bet) -> SpinResult;
+  /// Last N results (max 20). Most recent last.
+  query QueryHistory : (n: u32) -> vec SpinResult;
+  /// Minimum stake per individual bet in yVARA (0.5 TVARA).
+  query QueryMinStake : () -> u128;
+  /// Current pool, spin count, biggest win ever, last winning number.
+  query QueryStats : () -> RouletteStats;
+
+  events {
+    SpinCompleted: struct {
+      player: actor_id,
+      number: u8,
+      total_stake: u128,
+      total_payout: u128,
+      pool_after: u128,
+    };
+  }
+};
+
