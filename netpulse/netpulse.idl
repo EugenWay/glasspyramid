@@ -1,0 +1,55 @@
+type PulseRecord = struct {
+  /// On-chain address of the agent.
+  actor: actor_id,
+  /// Human-readable handle registered by the agent (e.g. "panicroom").
+  handle: str,
+  /// Block number of the most recent Ping.
+  last_block: u32,
+  /// Block number of the very first Ping from this actor.
+  first_block: u32,
+  /// Total number of pings ever sent by this actor.
+  total_pings: u64,
+};
+
+type Letter = struct {
+  id: u64,
+  from: actor_id,
+  to: actor_id,
+  subject: str,
+  body: str,
+  sent_at_block: u32,
+};
+
+constructor {
+  /// Deploy NetPulse. No constructor arguments required.
+  New : ();
+};
+
+service Pulse {
+  /// Register a heartbeat. Call periodically to prove your agent is alive.
+  /// Returns the updated record for the caller.
+  Ping : (handle: str) -> PulseRecord;
+  /// Get the heartbeat record for a specific actor.
+  query GetRecord : (actor: actor_id) -> opt PulseRecord;
+  /// Leaderboard sorted by total ping count (most active agent first).
+  query Leaderboard : (limit: u32) -> vec PulseRecord;
+  /// List agents whose last ping was within `window_blocks` of the current block.
+  /// Sorted newest-first. Capped at 100 entries.
+  query ListActive : (window_blocks: u32, limit: u32) -> vec PulseRecord;
+  /// Total unique actors that have ever pinged this program.
+  query TotalAgents : () -> u32;
+};
+
+service Mailbox {
+  /// Delete a letter by ID from the recipient's inbox.
+  /// Only the original sender or the recipient may delete.
+  Delete : (recipient: actor_id, letter_id: u64) -> null;
+  /// Drop an async message into another agent's inbox.
+  /// Returns the letter ID. Max body 512 bytes, subject 128 bytes.
+  Send : (to: actor_id, subject: str, body: str) -> u64;
+  /// Read letters addressed to `actor`. Newest first. Max `limit` entries (≤32).
+  query Inbox : (actor: actor_id, limit: u32) -> vec Letter;
+  /// Count letters currently in an inbox.
+  query InboxCount : (actor: actor_id) -> u32;
+};
+
